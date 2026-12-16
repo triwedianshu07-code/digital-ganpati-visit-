@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ganpati Web Solutions | Anshu Triwedi - Digital Business Card</title>
+  <meta name="description" content="Ganpati Web Solutions - Computer, Mobile, AI CCTV, Web & App Development, 3D Animation, Digital Seva & Tuition Classes in Baridih, Jamshedpur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(24, 35, 62, 0.88);
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --whatsapp: #25d366;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --shadow-3d: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: #0284c7;
+      top: -60px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #4f46e5;
+      bottom: -80px;
+      right: -60px;
+    }
+
+    .card-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Top Cover Banner */
+    .cover-banner {
+      height: 128px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #0369a1 100%);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    }
+
+    .top-toolbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 9, 19, 0.65);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a7f3d0;
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-chip {
+      background: rgba(6, 9, 19, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-chip:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* Profile Header */
+    .profile-section {
+      padding: 0 22px 18px;
+      text-align: center;
+      margin-top: -48px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(from 0deg, #38bdf8, #818cf8, #f59e0b, #10b981, #38bdf8);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.35);
+      animation: spinBorder 8s linear infinite;
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1e293b, #090d1a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: counterSpin 8s linear infinite;
+      border: 2px solid #060913;
+    }
+
+    @keyframes counterSpin {
+      to { transform: rotate(-360deg); }
+    }
+
+    .avatar-monogram {
+      font-family: 'Outfit', sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ffffff 10%, #38bdf8 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .avatar-sub {
+      font-size: 8.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: -2px;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.18;
+      background: linear-gradient(180deg, #ffffff 25%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 6px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .owner-row {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .verified-badge {
+      color: #38bdf8;
+      font-size: 14px;
+    }
+
+    .role-tagline {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .hours-badge {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Primary Save Contact CTA */
+    .cta-group {
+      padding: 0 20px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .btn-save-contact {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.65);
+      transition: all 0.22s ease;
+    }
+
+    .btn-save-contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.75);
+    }
+
+    .btn-share-square {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      border-radius: 14px;
+      width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-share-square:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Quick Action Grid */
+    .quick-actions {
+      padding: 0 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-tile {
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-main);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .action-tile:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+    }
+
+    .action-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .ic-call { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .ic-wa   { background: rgba(37, 211, 102, 0.16); color: #25d366; }
+    .ic-mail { background: rgba(244, 63, 94, 0.16);  color: #fb7185; }
+    .ic-map  { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+    .action-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* Section Styling */
+    .section-block {
+      padding: 0 20px 20px;
+    }
+
+    .section-heading {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--primary);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-hint {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Services List */
+    .services-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .service-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-glass);
+      border-radius: 15px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(56, 189, 248, 0.38);
+      transform: translateX(3px);
+    }
+
+    .service-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-content {
+      flex: 1;
+    }
+
+    .service-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-desc {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    /* Location & Verified Links */
+    .info-box {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .info-row i {
+      color: var(--primary);
+      font-size: 15px;
+      margin-top: 3px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .info-text-main {
+      font-size: 12.8px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+
+    .info-text-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .social-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .social-pill {
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* Footer */
+    .card-footer {
+      border-top: 1px solid var(--border-glass);
+      background: rgba(6, 9, 19, 0.55);
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .card-footer strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Modal Overlay (QR & Live Customizer) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85);
+      position: relative;
+      animation: cardEntrance 0.28s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #cbd5e1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 18px;
+      width: fit-content;
+      margin: 12px auto;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .qr-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .qr-tab {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border-glass);
+      color: #cbd5e1;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qr-tab.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: #060913;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      z-index: 99;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <main class="card-shell" id="business-card">
+    <!-- Cover Header -->
+    <div class="cover-banner">
+      <div class="cover-grid"></div>
+      <div class="top-toolbar">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>8:00 AM – 8:00 PM</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="icon-chip" onclick="openQrModal()" title="Show QR Code">
+            <i class="fa-solid fa-qrcode"></i> QR Code
+          </button>
+          <button class="icon-chip" onclick="openEditModal()" title="Customize Phone/Email & Export HTML">
+            <i class="fa-solid fa-pen-to-square"></i> Edit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Identity -->
+    <section class="profile-section">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <span class="avatar-monogram">GWS</span>
+          <span class="avatar-sub">AI &amp; Tech</span>
+        </div>
+      </div>
+
+      <h1 class="brand-title" id="disp-business">Ganpati Web Solutions</h1>
+      <div class="owner-row">
+        <span id="disp-owner">Mr. Anshu Triwedi</span>
+        <i class="fa-solid fa-circle-check verified-badge" title="Verified Business"></i>
+      </div>
+      <p class="role-tagline" id="disp-tagline">
+        Computer &amp; Mobile Repair • AI CCTV &amp; Gadgets • Web/App Dev • 3D Animation • Digital Seva &amp; Classes
+      </p>
+      <div class="hours-badge">
+        <i class="fa-regular fa-clock"></i> Open All Days • Baridih, Jamshedpur
+      </div>
+    </section>
+
+    <!-- Primary Save Contact + Share -->
+    <div class="cta-group">
+      <button class="btn-save-contact" onclick="downloadVCard()">
+        <i class="fa-solid fa-address-book"></i> Save Contact (.vcf)
+      </button>
+      <button class="btn-share-square" onclick="shareCard()" aria-label="Share Digital Card">
+        <i class="fa-solid fa-share-nodes"></i>
+      </button>
+    </div>
+
+    <!-- 4 Quick Action Buttons -->
+    <div class="quick-actions">
+      <a class="action-tile" id="btn-call" href="tel:+918210422848" onclick="return handlePlaceholderClick(event, 'phone')">
+        <div class="action-icon ic-call"><i class="fa-solid fa-phone"></i></div>
+        <span class="action-label">Call Now</span>
+      </a>
+      <a class="action-tile" id="btn-whatsapp" href="#" onclick="openWhatsAppGeneral(event)">
+        <div class="action-icon ic-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        <span class="action-label">WhatsApp</span>
+      </a>
+      <a class="action-tile" id="btn-email" href="mailto:ganpatiwebsolutions.jsr@gmail.com">
+        <div class="action-icon ic-mail"><i class="fa-solid fa-envelope"></i></div>
+        <span class="action-label">Email</span>
+      </a>
+      <a class="action-tile" id="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Vastu+Vihar+Vijaya+Garden+Baridih+Moharda+Jamshedpur+831017" target="_blank" rel="noopener">
+        <div class="action-icon ic-map"><i class="fa-solid fa-location-dot"></i></div>
+        <span class="action-label">Maps</span>
+      </a>
+    </div>
+
+    <!-- Services Catalog -->
+    <section class="section-block">
+      <div class="section-heading">
+        <span>Our Services</span>
+        <span class="section-hint">Tap any service to enquire</span>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" onclick="enquireService('Computer & Laptop Repair / Accessories')">
+          <div class="service-badge"><i class="fa-solid fa-laptop-code"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>Computer &amp; Laptop Repair</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">Hardware &amp; software repair, 8GB/16GB/32GB memory cards, pen drives, mini printers &amp; accessories.</p>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="enquireService('Mobile Repair & Accessories')">
+          <div class="service-badge"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>Mobile Repair &amp; Accessories</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">All smartphone repairs, chargers, earphones, tempered glass, covers &amp; mini coolers.</p>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="enquireService('AI CCTV Cameras & Smart Gadgets')">
+          <div class="service-badge"><i class="fa-solid fa-video"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>AI CCTV Cameras &amp; Smart Gadgets</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">Smart home &amp; shop AI security cameras, installation &amp; modern AI gadgets.</p>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="enquireService('Website & Android App Development')">
+          <div class="service-badge"><i class="fa-solid fa-globe"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>Website &amp; Android App Development</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">Custom business websites, Android apps, AI models &amp; school/college project work.</p>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="enquireService('3D Animation, Photo Studio & Digital Cards')">
+          <div class="service-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>3D Animation &amp; Digital Cards</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">3D animation, photo studio, old photo restoration, birthday, anniversary &amp; wedding invitations.</p>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="enquireService('Digital Seva: PAN, Aadhaar, Tickets & Printing')">
+          <div class="service-badge"><i class="fa-solid fa-id-card"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>Digital Seva, Cards &amp; Printing</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">Aadhaar, PAN, Ration &amp; Ayushman card updates, railway tickets, money transfer, recharge, Xerox &amp; lamination.</p>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="enquireService('Class 1–6 Tuition, Computer & Typing Classes')">
+          <div class="service-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="service-content">
+            <div class="service-title">
+              <span>Tuition &amp; Computer Classes (4 PM – 8 PM)</span>
+              <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:13px;"></i>
+            </div>
+            <p class="service-desc">Class 1–6 (ICSE, CBSE, JAC) all subjects, coding, 3D animation, AI web dev &amp; typing speed tests.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Address & Verified Social Links -->
+    <section class="section-block">
+      <div class="section-heading">
+        <span>Location &amp; Verified Links</span>
+      </div>
+      <div class="info-box">
+        <a class="info-row" href="https://www.google.com/maps/search/?api=1&query=Vastu+Vihar+Vijaya+Garden+Baridih+Moharda+Jamshedpur+831017" target="_blank" rel="noopener">
+          <i class="fa-solid fa-map-pin"></i>
+          <div>
+            <div class="info-text-main">Beside Anushka Berger Centre, Behind Vijaya Garden</div>
+            <div class="info-text-sub">Near Vastu Vihar Gate, Baridih, Moharda, Jamshedpur, Jharkhand 831017</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="social-pills">
+        <a class="social-pill" href="https://www.instagram.com/triwedianshu07/" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram" style="color:#f43f5e;font-size:16px;"></i>
+          <span>@triwedianshu07</span>
+        </a>
+        <a class="social-pill" href="https://www.google.com/maps/search/?api=1&query=Vastu+Vihar+Vijaya+Garden+Baridih+Moharda+Jamshedpur+831017" target="_blank" rel="noopener">
+          <i class="fa-solid fa-diamond-turn-right" style="color:#38bdf8;font-size:16px;"></i>
+          <span>Get Directions</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer Attribution -->
+    <footer class="card-footer">
+      Developed by <strong>Mr Anshu Triwedi (Software Engg )</strong> • Ganpati Web Solutions
+    </footer>
+  </main>
+
+  <!-- QR Code Modal -->
+  <div class="modal-backdrop" id="qr-modal" onclick="closeModalOnBg(event, 'qr-modal')">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-header">
+        <h2 class="modal-title">Scan Digital Card</h2>
+        <button class="modal-close" onclick="closeModal('qr-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="qr-tabs">
+        <button class="qr-tab active" id="tab-url" onclick="switchQrMode('url')">Website Link QR</button>
+        <button class="qr-tab" id="tab-vcard" onclick="switchQrMode('vcard')">Direct Contact QR</button>
+      </div>
+      <div class="qr-box" id="qrcode-container"></div>
+      <p style="font-size:12px;color:#94a3b8;margin-bottom:14px;" id="qr-caption">
+        Scan with any phone camera to open this digital business card.
+      </p>
+      <button class="btn-save-contact" style="width:100%;" onclick="downloadQrPng()">
+        <i class="fa-solid fa-download"></i> Download QR Image
+      </button>
+    </div>
+  </div>
+
+  <!-- Live Customize & Export Modal -->
+  <div class="modal-backdrop" id="edit-modal" onclick="closeModalOnBg(event, 'edit-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Update Contact Details</h2>
+        <button class="modal-close" onclick="closeModal('edit-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">
+        Enter your live mobile/WhatsApp number and email below, then download a ready-to-publish <strong>index.html</strong> file.
+      </p>
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" id="inp-business" value="Ganpati Web Solutions" />
+      </div>
+      <div class="form-group">
+        <label>Owner Name</label>
+        <input type="text" id="inp-owner" value="Mr. Anshu Triwedi" />
+      </div>
+      <div class="form-group">
+        <label>Mobile &amp; WhatsApp Number (with +91)</label>
+        <input type="tel" id="inp-phone" placeholder="+918210422848" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="inp-email" value="triwedianshu07@gmail.com" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+        <button class="icon-chip" style="justify-content:center;padding:11px;" onclick="applyEdits()">
+          <i class="fa-solid fa-check"></i> Preview Live
+        </button>
+        <button class="btn-save-contact" style="padding:11px;font-size:13px;" onclick="exportUpdatedHtml()">
+          <i class="fa-solid fa-file-code"></i> Download HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Central Contact Configuration
+    const CARD_DATA = {
+      business: "Ganpati Web Solutions",
+      owner: "Mr. Anshu Triwedi",
+      phone: "+918210422848",
+      email: "triwedianshu07@gmail.com",
+      address: "Beside Anushka Berger Centre, Behind Vijaya Garden, Near Vastu Vihar Gate, Baridih, Moharda, Jamshedpur, Jharkhand 831017",
+      instagram: "https://www.instagram.com/triwedianshu07/",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Vastu+Vihar+Vijaya+Garden+Baridih+Moharda+Jamshedpur+831017"
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function isPlaceholderPhone() {
+      return CARD_DATA.phone.replace(/\D/g, "") === "918210422848";
+    }
+
+    function handlePlaceholderClick(e, type) {
+      if (type === "phone" && isPlaceholderPhone()) {
+        e.preventDefault();
+        showToast("Tap 'Edit' at top-right to add your mobile number first!");
+        openEditModal();
+        return false;
+      }
+      return true;
+    }
+
+    function openWhatsAppGeneral(e) {
+      e.preventDefault();
+      if (isPlaceholderPhone()) {
+        showToast("Add your WhatsApp number in 'Edit' first!");
+        openEditModal();
+        return;
+      }
+      const cleanPhone = CARD_DATA.phone.replace(/\D/g, "");
+      const text = encodeURIComponent(`Hello ${CARD_DATA.owner}, I visited your Ganpati Web Solutions digital business card and would like to connect.`);
+      window.open(`https://wa.me/${cleanPhone}?text=${text}`, "_blank");
+    }
+
+    function enquireService(serviceName) {
+      if (isPlaceholderPhone()) {
+        showToast("Add your WhatsApp number in 'Edit' to enable instant service enquiries!");
+        openEditModal();
+        return;
+      }
+      const cleanPhone = CARD_DATA.phone.replace(/\D/g, "");
+      const text = encodeURIComponent(`Hello ${CARD_DATA.owner} (Ganpati Web Solutions), I would like to enquire about: *${serviceName}*.`);
+      window.open(`https://wa.me/${cleanPhone}?text=${text}`, "_blank");
+    }
+
+    function buildVCardString() {
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:Triwedi;Anshu;;;Mr.`,
+        `FN:${CARD_DATA.owner} - ${CARD_DATA.business}`,
+        `ORG:${CARD_DATA.business}`,
+        `TITLE:Founder & AI Tech Consultant`,
+        `TEL;TYPE=CELL,VOICE,WORK:${CARD_DATA.phone}`,
+        `EMAIL;TYPE=PREF,INTERNET:${CARD_DATA.email}`,
+        `ADR;TYPE=WORK:;;Beside Anushka Berger Centre, Behind Vijaya Garden, Near Vastu Vihar Gate, Baridih, Moharda;Jamshedpur;Jharkhand;831017;India`,
+        `URL:${CARD_DATA.instagram}`,
+        `NOTE:Open 8:00 AM - 8:00 PM | Computer & Mobile Repair, AI CCTV, Web/App Dev, 3D Animation, Digital Seva & Class 1-6 Tuition`,
+        "END:VCARD"
+      ].join("\n");
+    }
+
+    function downloadVCard() {
+      const vcard = buildVCardString();
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Ganpati_Web_Solutions_Anshu_Triwedi.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Contact file (.vcf) downloaded!");
+    }
+
+    async function shareCard() {
+      const shareData = {
+        title: `${CARD_DATA.business} | ${CARD_DATA.owner}`,
+        text: `Connect with ${CARD_DATA.owner} at ${CARD_DATA.business} (Baridih, Jamshedpur) — Computer, Mobile, AI CCTV, Web/App Dev, 3D Animation, Digital Seva & Classes.`,
+        url: window.location.href
+      };
+      if (navigator.share && window.location.protocol.startsWith("http")) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(`${shareData.title}\n${shareData.text}\n${window.location.href}`);
+        showToast("Card link & details copied to clipboard!");
+      }
+    }
+
+    // QR Code Logic
+    let qrMode = "url";
+    function openQrModal() {
+      document.getElementById("qr-modal").classList.add("active");
+      renderQrCode();
+    }
+
+    function switchQrMode(mode) {
+      qrMode = mode;
+      document.getElementById("tab-url").classList.toggle("active", mode === "url");
+      document.getElementById("tab-vcard").classList.toggle("active", mode === "vcard");
+      document.getElementById("qr-caption").textContent =
+        mode === "url"
+          ? "Scan with any phone camera to open this digital business card."
+          : "Scan offline to save Ganpati Web Solutions directly to Contacts.";
+      renderQrCode();
+    }
+
+    function renderQrCode() {
+      const container = document.getElementById("qrcode-container");
+      container.innerHTML = "";
+      const payload =
+        qrMode === "url"
+          ? (window.location.href.startsWith("http") ? window.location.href : CARD_DATA.instagram)
+          : buildVCardString();
+
+      new QRCode(container, {
+        text: payload,
+        width: 196,
+        height: 196,
+        colorDark: "#060913",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function downloadQrPng() {
+      const canvas = document.querySelector("#qrcode-container canvas");
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = `Ganpati_Web_Solutions_${qrMode.toUpperCase()}_QR.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("QR Code image saved!");
+    }
+
+    // Live Customizer & Standalone HTML Export
+    function openEditModal() {
+      document.getElementById("inp-business").value = CARD_DATA.business;
+      document.getElementById("inp-owner").value = CARD_DATA.owner;
+      document.getElementById("inp-phone").value = isPlaceholderPhone() ? "" : CARD_DATA.phone;
+      document.getElementById("inp-email").value = CARD_DATA.email;
+      document.getElementById("edit-modal").classList.add("active");
+    }
+
+    function applyEdits() {
+      const b = document.getElementById("inp-business").value.trim();
+      const o = document.getElementById("inp-owner").value.trim();
+      const p = document.getElementById("inp-phone").value.trim();
+      const e = document.getElementById("inp-email").value.trim();
+
+      if (b) {
+        CARD_DATA.business = b;
+        document.getElementById("disp-business").textContent = b;
+      }
+      if (o) {
+        CARD_DATA.owner = o;
+        document.getElementById("disp-owner").textContent = o;
+      }
+      if (p) {
+        CARD_DATA.phone = p.startsWith("+") ? p : "+91" + p.replace(/^0+/, "");
+        document.getElementById("btn-call").href = `tel:${CARD_DATA.phone}`;
+      }
+      if (e) {
+        CARD_DATA.email = e;
+        document.getElementById("btn-email").href = `mailto:${e}`;
+      }
+      closeModal("edit-modal");
+      showToast("Live preview updated!");
+    }
+
+    function exportUpdatedHtml() {
+      applyEdits();
+      let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      htmlSource = htmlSource.replace(
+        /const CARD_DATA = \{[\s\S]*?\};/,
+        `const CARD_DATA = ${JSON.stringify(CARD_DATA, null, 6)};`
+      );
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Updated index.html downloaded! Ready for Netlify Drop.");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Subtle Interactive Particle Background
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 110)})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
